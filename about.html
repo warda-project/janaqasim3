@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About Us</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1>🐶 LOVING HOMES</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="sustainability.html">Facilities</a>
+<a href="contact.html">Contact</a>
+<a href="FAQ.html">FAQ</a>
+
+<!-- أزرار تكبير وتصغير النصوص -->
+<button id="zoom-in" title="تكبير النص">🔍+</button>
+<button id="zoom-out" title="تصغير النص">🔍−</button>
+
+<!-- زر الوضع الداكن -->
+<button id="dark-mode-toggle" title="تفعيل الوضع الداكن">🌙</button>
+
+<!-- زر الترجمة -->
+<button id="translate-btn" title="Translate">🌐</button>
+
+</nav>
+</header>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<section style="text-align:center; padding-top:10px;">
+
+<img src="../LOVING-HOMES/image/playdogs.jpg"
+style="width:60%; border-radius:12px; display:block; margin:auto;">
+
+<p id="main-text" style="max-width:700px; margin:20px auto; line-height:1.8; font-size:16px;">
+At Loving Homes Pet Resort, dogs enjoy a safe and fun environment where they can
+play freely, stay active, and receive loving care from our dedicated team.
+Our facility is designed to give every dog enough space to run, explore,
+and socialize with other dogs in a happy and secure place.
+
+We focus on creating a comfortable atmosphere where every dog feels loved,
+relaxed, and part of our family while staying with us.
+</p>
+
+</section>
+
+</p>
+
+</section>
+
+<footer>
+<p>© Loving Homes Pet Resort</p>
+</footer>
+
+<script>
+  const darkModeBtn = document.getElementById('dark-mode-toggle');
+
+  darkModeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    if(document.body.classList.contains('dark-mode')){
+      darkModeBtn.textContent = '☀️';
+    } else {
+      darkModeBtn.textContent = '🌙';
+    }
+  });
+
+  // 🔍 التكبير والتصغير
+  let zoomLevel = 1;
+
+  document.getElementById("zoom-in").onclick = function () {
+    zoomLevel += 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+
+  document.getElementById("zoom-out").onclick = function () {
+    zoomLevel -= 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+
+  // 🌐 الترجمة
+  let isArabic = false;
+
+  document.getElementById("translate-btn").addEventListener("click", function(){
+
+    const paragraph = document.getElementById("main-text");
+
+    if(!isArabic){
+      paragraph.textContent = "في منتجع Loving Homes للحيوانات الأليفة، تستمتع الكلاب ببيئة آمنة وممتعة حيث يمكنها اللعب بحرية والبقاء نشيطة وتلقي الرعاية من فريقنا المحب. تم تصميم منشأتنا لتوفر لكل كلب مساحة كافية للجري والاستكشاف والتفاعل مع الكلاب الأخرى في مكان سعيد وآمن. نحن نركز على خلق جو مريح حيث يشعر كل كلب بالحب والراحة وكأنه جزء من عائلتنا.";
+      this.textContent = "EN";
+      isArabic = true;
+    } else {
+      paragraph.textContent = `At Loving Homes Pet Resort, dogs enjoy a safe and fun environment where they can
+play freely, stay active, and receive loving care from our dedicated team.
+Our facility is designed to give every dog enough space to run, explore,
+and socialize with other dogs in a happy and secure place.
+
+We focus on creating a comfortable atmosphere where every dog feels loved,
+relaxed, and part of our family while staying with us.`;
+      this.textContent = "🌐";
+      isArabic = false;
+    }
+
+  });
+</script>
+
+</body>
+</html>

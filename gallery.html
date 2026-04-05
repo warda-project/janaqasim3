@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gallery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1>🐶 LOVING HOMES</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="sustainability.html">Facilities</a>
+<a href="contact.html">Contact</a>
+<a href="FAQ.html">FAQ</a>
+
+<!-- أزرار تكبير وتصغير النصوص -->
+<button id="zoom-in">🔍+</button>
+<button id="zoom-out">🔍−</button>
+
+<!-- زر الوضع الداكن -->
+<button id="dark-mode-toggle">🌙</button>
+
+<!-- زر الترجمة -->
+<button id="translate-btn">🌐</button>
+
+</nav>
+
+</header>
+
+<br><br><br><br><br><br><br>
+
+<section style="text-align:center; padding-top:10px;">
+
+<img src="../LOVING-HOMES/image/صور كلاب تلعب مع بعضها.webp"
+style="width:60%; border-radius:12px; display:block; margin:auto;">
+
+<p class="text-block" style="max-width:700px; margin:20px auto; line-height:1.8; font-size:16px;">
+At Loving Homes Pet Resort, dogs enjoy a safe and fun environment where they can
+play freely, stay active, and receive loving care from our dedicated team.
+Our facility is designed to give every dog enough space to run, explore,
+and socialize with other dogs in a happy and secure place.
+
+We focus on creating a comfortable atmosphere where every dog feels loved,
+relaxed, and part of our family while staying with us.
+</p>
+
+</section>
+
+<br><br><br><br><br><br><br>
+
+<section style="text-align:center; padding-top:10px;">
+
+<img src="../LOVING-HOMES/image/كلب يلعب.webp"
+style="width:60%; border-radius:12px; display:block; margin:auto;">
+
+<p class="text-block" style="max-width:700px; margin:20px auto; line-height:1.8; font-size:16px;">
+At Loving Homes Pet Resort, we provide a safe and loving environment where dogs can play, relax, and feel like part of our family. Our team is dedicated to giving each dog the care and attention they deserve. We strive to make every stay happy and comfortable.
+</p>
+
+</section>
+
+<br><br><br><br><br><br><br>
+
+<section style="text-align:center; padding-top:10px;">
+
+<img src="../LOVING-HOMES/image/صور كلاب تتفاعل مع بعضها.webp"
+style="width:60%; border-radius:12px; display:block; margin:auto;">
+
+<p class="text-block" style="max-width:700px; margin:20px auto; line-height:1.8; font-size:16px;">
+Loving Homes Pet Resort is a place where dogs are happy, active, and well cared for. We provide safe spaces for play, socialization, and relaxation. Every dog leaves with a wagging tail and a happy heart.
+</p>
+
+</section>
+
+<br><br><br><br><br><br><br>
+
+<section style="text-align:center; padding-top:10px;">
+
+<img src="../LOVING-HOMES/image/كلب عنايه.webp"
+style="width:60%; border-radius:12px; display:block; margin:auto;">
+
+<p class="text-block" style="max-width:700px; margin:20px auto; line-height:1.8; font-size:16px;">
+At Loving Homes, dogs enjoy love, care, and fun every day. Our staff ensures they are healthy, active, and happy. We create a warm, safe environment for every furry friend.
+</p>
+
+</section>
+
+<footer>
+<p>© Loving Homes Pet Resort</p>
+</footer>
+
+<script>
+  // الوضع الداكن
+  const darkModeBtn = document.getElementById('dark-mode-toggle');
+  darkModeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    darkModeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  });
+
+  // الزوم
+  let zoomLevel = 1;
+  document.getElementById("zoom-in").onclick = function () {
+    zoomLevel += 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+  document.getElementById("zoom-out").onclick = function () {
+    zoomLevel -= 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+
+  // 🌐 الترجمة
+  let isArabic = false;
+
+  document.getElementById("translate-btn").addEventListener("click", function(){
+
+    const texts = document.querySelectorAll(".text-block");
+
+    if(!isArabic){
+
+      const arabicTexts = [
+        "في منتجع Loving Homes، تستمتع الكلاب ببيئة آمنة وممتعة حيث يمكنها اللعب بحرية والبقاء نشيطة وتلقي الرعاية من فريقنا المحب. تم تصميم المكان ليمنح كل كلب مساحة كافية للحركة والتفاعل في بيئة سعيدة وآمنة.",
+        "في Loving Homes، نوفر بيئة آمنة ومليئة بالحب حيث يمكن للكلاب اللعب والاسترخاء والشعور وكأنها جزء من عائلتنا. نحن نهتم بكل كلب ونسعى لجعل إقامته مريحة وسعيدة.",
+        "منتجع Loving Homes هو مكان تكون فيه الكلاب سعيدة ونشيطة ويتم الاعتناء بها بشكل ممتاز. نوفر مساحات آمنة للعب والتفاعل والاسترخاء.",
+        "في Loving Homes، تستمتع الكلاب بالحب والرعاية يومياً. نحرص على صحتها وسعادتها ونوفر بيئة دافئة وآمنة لكل كلب."
+      ];
+
+      texts.forEach((t, i) => {
+        t.textContent = arabicTexts[i];
+      });
+
+      this.textContent = "EN";
+      isArabic = true;
+
+    } else {
+
+      location.reload();
+
+    }
+
+  });
+</script>
+
+</body>
+</html>

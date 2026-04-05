@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Services</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1>🐶 LOVING HOMES</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="sustainability.html">Facilities</a>
+<a href="contact.html">Contact</a>
+<a href="FAQ.html">FAQ</a>
+
+<!-- أزرار تكبير وتصغير النصوص -->
+<button id="zoom-in">🔍+</button>
+<button id="zoom-out">🔍−</button>
+
+<!-- زر الوضع الداكن -->
+<button id="dark-mode-toggle">🌙</button>
+
+<!-- زر الترجمة -->
+<button id="translate-btn">🌐</button>
+
+</nav>
+
+</header>
+
+<section class="cards">
+
+<div class="card">
+<img src="../LOVING-HOMES/image/حلاقه.png" alt="Grooming">
+<h3 class="t">Grooming Salon</h3>
+<p class="t">Professional haircut and cleaning for dogs.</p>
+</div>
+
+<div class="card">
+<img src="../LOVING-HOMES/image/خدمة نقل.jpg" alt="Dog Rooms">
+<h3 class="t">Dog Resort Rooms</h3>
+<p class="t">Rooms with underfloor heating & cooling and TV.</p>
+</div>
+
+<div class="card">
+<img src="../LOVING-HOMES/image/رعاية بيطريه.jpg" alt="Transport">
+<h3 class="t">Transport Service</h3>
+<p class="t">Pickup and delivery from and to your home.</p>
+</div>
+
+<div class="card">
+<img src="../LOVING-HOMES/image/مراعي خارجيه.webp" alt="Pastures">
+<h3 class="t">Outdoor Pastures</h3>
+<p class="t">Safe outdoor areas for dogs to run freely.</p>
+</div>
+
+<div class="card">
+<img src="../LOVING-HOMES/image/مرافق اضافيه.jpg" alt="Veterinary">
+<h3 class="t">24/7 Veterinary Care</h3>
+<p class="t">Veterinary services available at all times.</p>
+</div>
+
+<div class="card">
+<img src="../LOVING-HOMES/image/منتجع الكلاب.webp" alt="Play Area">
+<h3 class="t">Extra Facilities</h3>
+<p class="t">
+Pet monitoring / forest walks / private grass area /
+indoor play barn.
+</p>
+</div>
+
+</section>
+
+<footer>
+<p>© Loving Homes Pet Resort</p>
+</footer>
+
+<script>
+  // الوضع الداكن
+  const darkModeBtn = document.getElementById('dark-mode-toggle');
+  darkModeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    darkModeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  });
+
+  // الزوم
+  let zoomLevel = 1;
+  document.getElementById("zoom-in").onclick = function () {
+    zoomLevel += 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+  document.getElementById("zoom-out").onclick = function () {
+    zoomLevel -= 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+
+  // 🌐 الترجمة
+  let isArabic = false;
+
+  document.getElementById("translate-btn").addEventListener("click", function(){
+
+    const texts = document.querySelectorAll(".t");
+
+    if(!isArabic){
+
+      const arabic = [
+        "صالون العناية",
+        "حلاقة وتنظيف احترافي للكلاب",
+
+        "غرف المنتجع",
+        "غرف مجهزة بتدفئة وتبريد وتلفاز",
+
+        "خدمة النقل",
+        "توصيل واستلام من وإلى المنزل",
+
+        "مراعي خارجية",
+        "مساحات آمنة للعب بحرية",
+
+        "رعاية بيطرية 24/7",
+        "خدمات بيطرية متوفرة في جميع الأوقات",
+
+        "مرافق إضافية",
+        "مراقبة الحيوانات / نزهات / مساحات خاصة / ألعاب داخلية"
+      ];
+
+      texts.forEach((t, i) => {
+        t.textContent = arabic[i];
+      });
+
+      this.textContent = "EN";
+      isArabic = true;
+
+    } else {
+
+      location.reload();
+
+    }
+
+  });
+</script>
+
+</body>
+</html>

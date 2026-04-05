@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Packages</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1>🐶 LOVING HOMES</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="sustainability.html">Facilities</a>
+<a href="contact.html">Contact</a>
+<a href="FAQ.html">FAQ</a>
+
+<!-- أزرار تكبير وتصغير النصوص -->
+<button id="zoom-in">🔍+</button>
+<button id="zoom-out">🔍−</button>
+
+<!-- زر الوضع الداكن -->
+<button id="dark-mode-toggle">🌙</button>
+
+<!-- زر الترجمة -->
+<button id="translate-btn">🌐</button>
+
+</nav>
+
+</header>
+
+<section class="cards">
+
+<div class="card">
+<img src="../LOVING-HOMES/image/عشب خاصه.jpg" alt="Grooming">
+<h3 class="t">Premium Package</h3>
+<p class="t">
+4 walks daily
+4 activities daily
+Private grass area
+Daily photo updates
+Rewards as agreed with the pet owner
+</p>
+</div>
+
+<div class="card">
+<img src="../LOVING-HOMES/image/كلب بتدرب.jpg" alt="Dog Rooms">
+<h3 class="t">Classic Package</h3>
+<p class="t">
+3 walks daily
+3 activities daily
+Indoor play barn
+Relaxation area
+Grooming session
+</p>
+</div>
+
+<div class="card">
+<img src="../LOVING-HOMES/image/كلب بالمزرعه.webp" alt="Transport">
+<h3 class="t">Day Package</h3>
+<p class="t">
+2 walks daily
+Outdoor play area
+Agility course
+Sand digging pit
+</p>
+</div>
+
+</section>
+
+<section>
+<p id="custom-text">
+Customized packages are available for extended stays or for dogs with additional requirements. Customers should contact the company to arrange any customized packages.
+</p>
+</section>
+
+<footer>
+<p>© Loving Homes Pet Resort</p>
+</footer>
+
+<script>
+  // الوضع الداكن
+  const darkModeBtn = document.getElementById('dark-mode-toggle');
+  darkModeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    darkModeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  });
+
+  // الزوم
+  let zoomLevel = 1;
+  document.getElementById("zoom-in").onclick = function () {
+    zoomLevel += 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+  document.getElementById("zoom-out").onclick = function () {
+    zoomLevel -= 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+
+  // 🌐 الترجمة
+  let isArabic = false;
+
+  document.getElementById("translate-btn").addEventListener("click", function(){
+
+    const texts = document.querySelectorAll(".t");
+
+    if(!isArabic){
+
+      const arabic = [
+        "الباقة المميزة",
+        "4 نزهات يومياً\n4 أنشطة يومياً\nمنطقة عشب خاصة\nتحديثات يومية بالصور\nمكافآت حسب الاتفاق",
+
+        "الباقة الكلاسيكية",
+        "3 نزهات يومياً\n3 أنشطة يومياً\nمنطقة لعب داخلية\nمنطقة استرخاء\nجلسة عناية",
+
+        "الباقة اليومية",
+        "نزهتان يومياً\nمنطقة لعب خارجية\nمسار تدريب\nمنطقة حفر بالرمل"
+      ];
+
+      texts.forEach((t, i) => {
+        t.textContent = arabic[i];
+      });
+
+      document.getElementById("custom-text").textContent =
+      "تتوفر باقات مخصصة للإقامات الطويلة أو للكلاب التي لديها احتياجات إضافية. يرجى التواصل مع الإدارة لترتيب الباقات المناسبة.";
+
+      this.textContent = "EN";
+      isArabic = true;
+
+    } else {
+
+      location.reload();
+
+    }
+
+  });
+</script>
+
+</body>
+</html>

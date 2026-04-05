@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loving Homes Resort</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1>🐶 LOVING HOMES</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="sustainability.html">Facilities</a>
+<a href="contact.html">Contact</a>
+<a href="FAQ.html">FAQ</a>
+
+<!-- أزرار تكبير وتصغير النصوص -->
+<button id="zoom-in">🔍+</button>
+<button id="zoom-out">🔍−</button>
+
+<!-- زر الوضع الداكن -->
+<button id="dark-mode-toggle">🌙</button>
+
+<!-- زر الترجمة -->
+<button id="translate-btn">🌐</button>
+
+</nav>
+
+</header>
+
+<div class="hero">
+  <h2 class="t">Welcome</h2>
+  <h2 class="t">Luxury Resort For Dogs</h2>
+
+  <p class="t">
+    A safe and comfortable place for your pets with professional care.
+  </p>
+
+  <h2 class="t">Welcome to Our Dog Resort</h2>
+
+  <p class="t">
+    We provide accommodation, grooming, veterinary care and outdoor
+    activities for dogs in a safe and fun environment.
+  </p>
+
+  <a href="contact.html">
+    <button id="book-btn">Book Now</button>
+  </a>
+
+  <video width="600" controls>
+    <source src="image/vedio.mp4" type="video/mp4">
+    متصفحك لا يدعم تشغيل الفيديو.
+  </video>
+
+</div>
+
+<section>
+</section>
+
+<footer>
+<p>© Loving Homes Pet Resort</p>
+</footer>
+
+<script>
+  // الوضع الداكن
+  const darkModeBtn = document.getElementById('dark-mode-toggle');
+  darkModeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    darkModeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  });
+
+  // الزوم
+  let zoomLevel = 1;
+  document.getElementById("zoom-in").onclick = function () {
+    zoomLevel += 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+  document.getElementById("zoom-out").onclick = function () {
+    zoomLevel -= 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+
+  // 🌐 الترجمة
+  let isArabic = false;
+
+  document.getElementById("translate-btn").addEventListener("click", function(){
+
+    const texts = document.querySelectorAll(".t");
+
+    if(!isArabic){
+
+      const arabic = [
+        "مرحباً",
+        "منتجع فاخر للكلاب",
+        "مكان آمن ومريح لحيواناتك الأليفة مع رعاية احترافية.",
+        "مرحباً بكم في منتجع الكلاب الخاص بنا",
+        "نقدم الإقامة والعناية والخدمات البيطرية والأنشطة الخارجية للكلاب في بيئة آمنة وممتعة."
+      ];
+
+      texts.forEach((t, i) => {
+        t.textContent = arabic[i];
+      });
+
+      document.getElementById("book-btn").textContent = "احجز الآن";
+
+      this.textContent = "EN";
+      isArabic = true;
+
+    } else {
+
+      location.reload();
+
+    }
+
+  });
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact - Loving Homes</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>🐶 LOVING HOMES</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="sustainability.html">Facilities</a>
+    <a href="contact.html">Contact</a>
+    <a href="FAQ.html">FAQ</a>
+
+    <!-- أزرار تكبير وتصغير النصوص -->
+    <button id="zoom-in" title="تكبير النص">🔍+</button>
+    <button id="zoom-out" title="تصغير النص">🔍−</button>
+
+    <!-- زر الوضع الداكن -->
+    <button id="dark-mode-toggle" title="تفعيل الوضع الداكن">🌙</button>
+
+    <!-- زر الترجمة -->
+    <button id="translate-btn" title="Translate">🌐</button>
+
+  </nav>
+</header>
+
+<section class="contact-section">
+  <form id="contact-form">
+
+    <label id="label-name" for="name">Name</label>
+    <input type="text" id="name" name="name" placeholder="Your Name" required />
+
+    <label id="label-email" for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Your Email" required />
+
+    <label id="label-phone" for="phone">Phone</label>
+    <input type="tel" id="phone" name="phone" placeholder="Phone Number" />
+
+    <label id="label-subject" for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" placeholder="Subject" />
+
+    <label id="label-message" for="message">Message</label>
+    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+
+    <button type="submit" id="send-btn">Send Message</button>
+  </form>
+</section>
+
+<footer>
+<p>© Loving Homes Pet Resort</p>
+</footer>
+
+<script>
+  const darkModeBtn = document.getElementById('dark-mode-toggle');
+
+  darkModeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    if(document.body.classList.contains('dark-mode')){
+      darkModeBtn.textContent = '☀️';
+    } else {
+      darkModeBtn.textContent = '🌙';
+    }
+  });
+
+  // 🔍 الزوم
+  let zoomLevel = 1;
+
+  document.getElementById("zoom-in").onclick = function () {
+    zoomLevel += 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+
+  document.getElementById("zoom-out").onclick = function () {
+    zoomLevel -= 0.1;
+    document.body.style.transform = `scale(${zoomLevel})`;
+    document.body.style.transformOrigin = "top left";
+  };
+
+  // 🌐 الترجمة
+  let isArabic = false;
+
+  document.getElementById("translate-btn").addEventListener("click", function(){
+
+    if(!isArabic){
+
+      document.getElementById("label-name").textContent = "الاسم";
+      document.getElementById("name").placeholder = "اكتب اسمك";
+
+      document.getElementById("label-email").textContent = "البريد الإلكتروني";
+      document.getElementById("email").placeholder = "اكتب بريدك الإلكتروني";
+
+      document.getElementById("label-phone").textContent = "رقم الهاتف";
+      document.getElementById("phone").placeholder = "رقم الهاتف";
+
+      document.getElementById("label-subject").textContent = "الموضوع";
+      document.getElementById("subject").placeholder = "الموضوع";
+
+      document.getElementById("label-message").textContent = "الرسالة";
+      document.getElementById("message").placeholder = "اكتب رسالتك هنا...";
+
+      document.getElementById("send-btn").textContent = "إرسال";
+
+      this.textContent = "EN";
+      isArabic = true;
+
+    } else {
+
+      document.getElementById("label-name").textContent = "Name";
+      document.getElementById("name").placeholder = "Your Name";
+
+      document.getElementById("label-email").textContent = "Email";
+      document.getElementById("email").placeholder = "Your Email";
+
+      document.getElementById("label-phone").textContent = "Phone";
+      document.getElementById("phone").placeholder = "Phone Number";
+
+      document.getElementById("label-subject").textContent = "Subject";
+      document.getElementById("subject").placeholder = "Subject";
+
+      document.getElementById("label-message").textContent = "Message";
+      document.getElementById("message").placeholder = "Write your message here...";
+
+      document.getElementById("send-btn").textContent = "Send Message";
+
+      this.textContent = "🌐";
+      isArabic = false;
+    }
+
+  });
+</script>
+
+</body>
+</html>

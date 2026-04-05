@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الأسئلة الشائعة</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* زر الترجمة لتكون متناسقة مع بقية الأزرار */
+#translate-btn {
+  background-color: #FFDAB3;
+  border: 1px solid #574964;
+  color: #574964;
+  font-size: 16px;
+  width: 30px;
+  height: 30px;
+  margin-left: 5px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+#translate-btn:hover {
+  background-color: #574964;
+  color: #FFDAB3;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>🐶 LOVING HOMES</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="sustainability.html">Facilities</a>
+    <a href="contact.html">Contact</a>
+    <a href="FAQ.html">FAQ</a>
+    <button id="zoom-in" title="تكبير النص">🔍+</button>
+    <button id="zoom-out" title="تصغير النص">🔍−</button>
+    <button id="dark-mode-toggle" title="تفعيل الوضع الداكن">🌙</button>
+    <button id="translate-btn" title="ترجمة">🌐</button>
+  </nav>
+</header>
+
+<div class="faq-container" id="main-content">
+<h1 class="faq-title">الأسئلة الشائعة</h1>
+
+<div class="faq-item">
+<div class="faq-question">هل يحتاج الكلب لزيارة الطبيب البيطري؟ <span>+</span></div>
+<div class="faq-answer">نعم، يفضل فحص الكلب عند الطبيب البيطري مرة على الأقل كل سنة.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">كيف أحافظ على نظافة مكان الكلب؟ <span>+</span></div>
+<div class="faq-answer">يجب تنظيف مكان نوم الكلب وألعابه بانتظام للحفاظ على صحته.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">كم يحتاج الكلب من الماء يومياً؟ <span>+</span></div>
+<div class="faq-answer">يجب أن يتوفر ماء نظيف للكلب طوال اليوم.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">كم مرة يجب تحميم الكلب؟ <span>+</span></div>
+<div class="faq-answer">يفضل تحميم الكلب مرة كل 3 إلى 4 أسابيع أو عند الحاجة.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">كم مرة يجب تمشيط فرو الكلب؟ <span>+</span></div>
+<div class="faq-answer">يفضل تمشيط فرو الكلب عدة مرات في الأسبوع لمنع تشابك الشعر.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">كم مرة يجب إطعام الكلب يومياً؟ <span>+</span></div>
+<div class="faq-answer">عادة يتم إطعام الكلب مرتين يومياً حسب عمره وحجمه.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">كم يحتاج الكلب من التمارين يومياً؟ <span>+</span></div>
+<div class="faq-answer">يحتاج معظم الكلاب من 30 إلى 60 دقيقة من النشاط يومياً.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">كيف أحافظ على صحة أسنان الكلب؟ <span>+</span></div>
+<div class="faq-answer">يمكن تنظيف أسنان الكلب بفرشاة مخصصة وتقديم ألعاب مضغ خاصة.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">كم مرة يجب قص أظافر الكلب؟ <span>+</span></div>
+<div class="faq-answer">يفضل قص أظافر الكلب كل 3 إلى 4 أسابيع.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">كيف أحافظ على نشاط الكلب؟ <span>+</span></div>
+<div class="faq-answer">من خلال المشي اليومي واللعب والتفاعل معه باستمرار.</div>
+</div>
+
+</div>
+
+<footer>
+<p>© Loving Homes Pet Resort</p>
+</footer>
+
+<script>
+// ===== فتح وإغلاق الأسئلة الشائعة =====
+document.querySelectorAll(".faq-question").forEach(q => {
+  q.addEventListener("click", () => {
+    const answer = q.nextElementSibling;
+    const icon = q.querySelector("span");
+    if(answer.style.display === "block"){
+      answer.style.display = "none";
+      icon.textContent = "+";
+    } else {
+      answer.style.display = "block";
+      icon.textContent = "-";
+    }
+  });
+});
+
+// ===== تكبير وتصغير النصوص =====
+let zoomLevel = 1;
+const mainContent = document.getElementById("main-content");
+
+document.getElementById("zoom-in").onclick = () => {
+  zoomLevel += 0.1;
+  mainContent.style.fontSize = `${zoomLevel}em`;
+};
+document.getElementById("zoom-out").onclick = () => {
+  if(zoomLevel > 0.5) zoomLevel -= 0.1;
+  mainContent.style.fontSize = `${zoomLevel}em`;
+};
+
+// ===== الوضع الداكن =====
+const darkModeBtn = document.getElementById('dark-mode-toggle');
+darkModeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark-mode');
+  darkModeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+});
+
+// ===== الترجمة عربي ↔ إنجليزي =====
+const translateBtn = document.getElementById("translate-btn");
+let isEnglish = false;
+
+const translations = {
+  "الأسئلة الشائعة": "Frequently Asked Questions",
+  "هل يحتاج الكلب لزيارة الطبيب البيطري؟": "Does the dog need to visit the vet?",
+  "نعم، يفضل فحص الكلب عند الطبيب البيطري مرة على الأقل كل سنة.": "Yes, the dog should be checked by the vet at least once a year.",
+  "كيف أحافظ على نظافة مكان الكلب؟": "How do I keep the dog's area clean?",
+  "يجب تنظيف مكان نوم الكلب وألعابه بانتظام للحفاظ على صحته.": "The dog's bed and toys should be cleaned regularly to keep it healthy.",
+  "كم يحتاج الكلب من الماء يومياً؟": "How much water does the dog need daily?",
+  "يجب أن يتوفر ماء نظيف للكلب طوال اليوم.": "Fresh water should be available for the dog all day.",
+  "كم مرة يجب تحميم الكلب؟": "How often should the dog be bathed?",
+  "يفضل تحميم الكلب مرة كل 3 إلى 4 أسابيع أو عند الحاجة.": "The dog should be bathed every 3-4 weeks or as needed.",
+  "كم مرة يجب تمشيط فرو الكلب؟": "How often should the dog's fur be brushed?",
+  "يفضل تمشيط فرو الكلب عدة مرات في الأسبوع لمنع تشابك الشعر.": "The dog's fur should be brushed several times a week to prevent tangling.",
+  "كم مرة يجب إطعام الكلب يومياً؟": "How often should the dog be fed daily?",
+  "عادة يتم إطعام الكلب مرتين يومياً حسب عمره وحجمه.": "Dogs are usually fed twice daily depending on age and size.",
+  "كم يحتاج الكلب من التمارين يومياً؟": "How much exercise does the dog need daily?",
+  "يحتاج معظم الكلاب من 30 إلى 60 دقيقة من النشاط يومياً.": "Most dogs need 30-60 minutes of activity daily.",
+  "كيف أحافظ على صحة أسنان الكلب؟": "How do I maintain the dog's dental health?",
+  "يمكن تنظيف أسنان الكلب بفرشاة مخصصة وتقديم ألعاب مضغ خاصة.": "The dog's teeth can be brushed with a special brush and given chew toys.",
+  "كم مرة يجب قص أظافر الكلب؟": "How often should the dog's nails be trimmed?",
+  "يفضل قص أظافر الكلب كل 3 إلى 4 أسابيع.": "Dog nails should be trimmed every 3-4 weeks.",
+  "كيف أحافظ على نشاط الكلب؟": "How do I keep the dog active?",
+  "من خلال المشي اليومي واللعب والتفاعل معه باستمرار.": "Through daily walks, play, and constant interaction."
+};
+
+translateBtn.addEventListener("click", () => {
+  isEnglish = !isEnglish;
+  // العنوان
+  document.querySelector(".faq-title").textContent = isEnglish ? translations["الأسئلة الشائعة"] : "الأسئلة الشائعة";
+  // الأسئلة
+  document.querySelectorAll(".faq-question").forEach(q => {
+    const text = q.childNodes[0].textContent.replace("+","").trim();
+    q.childNodes[0].textContent = isEnglish ? translations[text] : text;
+  });
+  // الإجابات
+  document.querySelectorAll(".faq-answer").forEach(a => {
+    const text = a.textContent.trim();
+    a.textContent = isEnglish ? translations[text] : text;
+  });
+});
+</script>
+
+</body>
+</html>
